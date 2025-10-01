@@ -24,6 +24,33 @@ body{
     border: 1px solid rgba(255, 255, 255, 0.1);
     max-width: 400px;
     width: 100%;
+    position: relative;
+}
+
+/* Real-time clock styling */
+.clock-container {
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+.digital-clock {
+    background: linear-gradient(145deg, #0d1b2a, #1b2a3a);
+    border: 1px solid #2a4463;
+    border-radius: 8px;
+    padding: 6px 12px;
+    color: #4dc3ff;
+    font-size: 12px;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+    box-shadow: 
+        inset 0 1px 3px rgba(0, 0, 0, 0.3),
+        0 1px 0 rgba(255, 255, 255, 0.1);
+    min-width: 70px;
+    text-align: center;
+    letter-spacing: 1px;
 }
 
 /* Display screen */
@@ -64,7 +91,7 @@ input[type="button"] {
     height: 60px;
     border: none;
     border-radius: 12px;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: bold;
     cursor: pointer;
     transition: all 0.2s ease;
@@ -190,7 +217,7 @@ input[type="button"][value="AC"]:hover {
     
     input[type="button"] {
         height: 50px;
-        font-size: 16px;
+        font-size: 20px;
         border-radius: 10px;
     }
 }
