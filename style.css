@@ -122,6 +122,29 @@ input[type="button"] {
         inset 0 2px 5px rgba(0, 0, 0, 0.2);
 }
 
+/* Trigonometric buttons */
+.trig-btns input[type="button"] {
+    background: linear-gradient(145deg, #8e44ad, #6c3483);
+    color: #ffffff;
+    border: 1px solid #a569bd;
+    font-size: 16px;
+}
+
+.trig-btns input[type="button"]:hover {
+    background: linear-gradient(145deg, #a569bd, #8e44ad);
+    transform: translateY(-2px);
+    box-shadow: 
+        0 6px 20px rgba(142, 68, 173, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.trig-btns input[type="button"]:active {
+    transform: translateY(0);
+    box-shadow: 
+        0 2px 10px rgba(0, 0, 0, 0.3),
+        inset 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
 /* Operator buttons (/, *, -, +) */
 input[type="button"][value="/"],
 input[type="button"][value="*"],

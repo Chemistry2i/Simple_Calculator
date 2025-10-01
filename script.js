@@ -42,12 +42,43 @@ buttons.forEach(button => {
             display.value = display.value.slice(0, -1);
         } else if (value === '=') {
             try {
-                const result = eval(display.value);
+                let expression = display.value;
+                
+                // Handle trigonometric functions
+                expression = expression.replace(/sin\(([^)]+)\)/g, (match, angle) => {
+                    return Math.sin(parseFloat(angle) * Math.PI / 180);
+                });
+                
+                expression = expression.replace(/cos\(([^)]+)\)/g, (match, angle) => {
+                    return Math.cos(parseFloat(angle) * Math.PI / 180);
+                });
+                
+                expression = expression.replace(/tan\(([^)]+)\)/g, (match, angle) => {
+                    return Math.tan(parseFloat(angle) * Math.PI / 180);
+                });
+                
+                expression = expression.replace(/sqrt\(([^)]+)\)/g, (match, number) => {
+                    return Math.sqrt(parseFloat(number));
+                });
+                
+                const result = eval(expression);
                 display.value = result;
             } catch (error) {
                 display.value = 'ERR';
                 isError = true; // Set error state
             }
+        } else if (value === 'sin') {
+            display.value += 'sin(';
+        } else if (value === 'cos') {
+            display.value += 'cos(';
+        } else if (value === 'tan') {
+            display.value += 'tan(';
+        } else if (value === 'π') {
+            display.value += Math.PI;
+        } else if (value === '√') {
+            display.value += 'sqrt(';
+        } else if (value === 'x²') {
+            display.value += '**2';
         } else {
             display.value += value;
         }
